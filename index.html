@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CARD BASE - TCG 전문 매장</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* Header */
+        .header {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            min-height: 64px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: #1976d2;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-desktop {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-button {
+            background: none;
+            border: none;
+            color: #333;
+            font-size: 0.875rem;
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .nav-button:hover,
+        .nav-button.active {
+            color: #1976d2;
+            background: rgba(25, 118, 210, 0.1);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .mobile-menu-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -280px;
+            width: 280px;
+            height: 100vh;
+            background: white;
+            box-shadow: -2px 0 8px rgba(0,0,0,0.15);
+            transition: right 0.3s ease;
+            z-index: 1000;
+        }
+
+        .mobile-menu.open {
+            right: 0;
+        }
+
+        .mobile-menu-item {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .mobile-menu-item:hover {
+            background: #f5f5f5;
+        }
+
+        .mobile-menu-icon {
+            margin-right: 12px;
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 96px 0 32px;
+            min-height: calc(100vh - 64px);
+        }
+
+        .content-paper {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+
+        /* Slider */
+        .slider-container {
+            position: relative;
+            margin-bottom: 48px;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 400px;
+        }
+
+        .slider-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slider-image.active {
+            opacity: 1;
+        }
+
+        .slider-image:nth-child(1) {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .slider-image:nth-child(2) {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .slider-image:nth-child(3) {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .slider-nav {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .slider-dot.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.9);
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            cursor: pointer;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .slider-arrow:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .slider-arrow.prev {
+            left: 16px;
+        }
+
+        .slider-arrow.next {
+            right: 16px;
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 48px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .section-title:hover {
+            color: #1976d2;
+            transform: translateX(5px);
+        }
+
+        /* Intro Section */
+        .intro-content {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .intro-text {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        /* Notice Section */
+        .notice-container {
+            display: flex;
+            width: 100%;
+            align-items: flex-start;
+            gap: 32px;
+        }
+
+        .notice-title-area {
+            width: 30%;
+        }
+
+        .notice-list {
+            width: 70%;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .notice-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            padding: 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            border: 1px solid #eee;
+            background: white;
+        }
+
+        .notice-item:hover {
+            background: #f8f9fa;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .notice-content {
+            flex: 1;
+        }
+
+        .notice-title {
+            font-weight: 500;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .notice-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .notice-category {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .notice-date {
+            font-size: 0.875rem;
+            color: #666;
+        }
+
+        .notice-thumbnail {
+            width: 80px;
+            height: 60px;
+            background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.5rem;
+        }
+
+        /* Product Section */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .product-item {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+            overflow: hidden;
+        }
+
+        .product-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-header {
+            height: 160px;
+            width: 100%;
+            object-fit: contain;
+            object-position: center;
+            background: #f8f9fa;
+        }
+
+        .product-content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-subtitle {
+            font-weight: 500;
+            font-size: 0.875rem;
+            color: #666;
+        }
+
+        /* Location Section */
+        .location-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        .location-info {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .location-info h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 24px;
+            color: #1976d2;
+        }
+
+        .info-item {
+            margin-bottom: 20px;
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #1976d2;
+        }
+
+        .info-label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1976d2;
+        }
+
+        .info-value {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .location-map {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            min-height: 300px;
+            border: 2px solid #e0e0e0;
+            cursor: pointer;
+        }
+
+        .location-map img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #424242 0%, #212121 100%);
+            color: white;
+            padding: 40px 0;
+            margin-top: 48px;
+            text-align: center;
+        }
+
+        .footer h2 {
+            font-weight: 600;
+            margin-bottom: 16px;
+            font-size: 1.8rem;
+        }
+
+        .footer p {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.1rem;
+        }
+
+        /* Notice Detail Page */
+        .notice-detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .back-button {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            color: #666;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .back-button:hover {
+            background: #e9ecef;
+            color: #333;
+        }
+
+        .notice-detail-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 32px;
+            line-height: 1.4;
+        }
+
+        .notice-detail-content {
+            line-height: 1.8;
+        }
+
+        .notice-detail-image {
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .notice-detail-text {
+            margin-bottom: 32px;
+        }
+
+        .notice-detail-text p {
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .notice-contact {
+            background: #f8f9fa;
+            padding: 24px;
+            border-radius: 8px;
+            border-left: 4px solid #1976d2;
+        }
+
+        .notice-contact h4 {
+            color: #1976d2;
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+
+        .notice-contact p {
+            margin-bottom: 8px;
+            color: #666;
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-desktop {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .main-content {
+                padding-top: 80px;
+            }
+
+            .slider-container {
+                height: 250px;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .content-paper {
+                padding: 20px;
+            }
+
+            .notice-container {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .notice-title-area {
+                width: 100%;
+            }
+
+            .notice-list {
+                width: 100%;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .location-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 12px;
+            }
+
+            .content-paper {
+                padding: 16px;
+            }
+
+            .toolbar {
+                padding: 8px 0;
+                min-height: 56px;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="toolbar">
+                <h1 class="logo" onclick="changeSection('메인')">CARD BASE</h1>
+                
+                <!-- Desktop Navigation -->
+                <nav class="nav-desktop">
+                    <button class="nav-button" onclick="changeSection('소개')">소개</button>
+                    <button class="nav-button" onclick="changeSection('공지')">공지</button>
+                    <button class="nav-button" onclick="changeSection('취급상품')">취급상품</button>
+                    <button class="nav-button" onclick="changeSection('찾아오시는 길')">찾아오시는 길</button>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="closeMobileMenu()"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div style="padding: 16px 0;">
+            <div class="mobile-menu-item" onclick="changeSection('소개'); closeMobileMenu();">
+                <span class="mobile-menu-icon">🏪</span>
+                <span>소개</span>
+                <span style="margin-left: auto; color: #666;">›</span>
+            </div>
+            <div class="mobile-menu-item" onclick="changeSection('공지'); closeMobileMenu();">
+                <span class="mobile-menu-icon">📢</span>
+                <span>공지</span>
+                <span style="margin-left: auto; color: #666;">›</span>
+            </div>
+            <div class="mobile-menu-item" onclick="changeSection('취급상품'); closeMobileMenu();">
+                <span class="mobile-menu-icon">📦</span>
+                <span>취급상품</span>
+                <span style="margin-left: auto; color: #666;">›</span>
+            </div>
+            <div class="mobile-menu-item" onclick="changeSection('찾아오시는 길'); closeMobileMenu();">
+                <span class="mobile-menu-icon">📍</span>
+                <span>찾아오시는 길</span>
+                <span style="margin-left: auto; color: #666;">›</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="content-paper fade-in">
+                <!-- Main Page Content -->
+                <div id="mainContent">
+                    <!-- Image Slider -->
+                    <div class="slider-container">
+                        <div class="slider-image active">이미지 슬라이드 1</div>
+                        <div class="slider-image">이미지 슬라이드 2</div>
+                        <div class="slider-image">이미지 슬라이드 3</div>
+                        
+                        <div class="slider-nav">
+                            <div class="slider-dot active" onclick="goToSlide(0)"></div>
+                            <div class="slider-dot" onclick="goToSlide(1)"></div>
+                            <div class="slider-dot" onclick="goToSlide(2)"></div>
+                        </div>
+
+                        <button class="slider-arrow prev" onclick="previousSlide()">‹</button>
+                        <button class="slider-arrow next" onclick="nextSlide()">›</button>
+                    </div>
+
+                    <!-- 소개 섹션 -->
+                    <section class="section">
+                        <h2 class="section-title" onclick="changeSection('소개')">✨ 매장 소개</h2>
+                        <div class="intro-content">
+                            <p class="intro-text">
+                                CARD BASE는 최고의 TCG 경험을 제공하는 전문 매장입니다.<br>
+                                다양한 카드게임과 관련 상품을 만나보실 수 있으며,<br>
+                                전문적인 상담과 최신 정보를 제공해드립니다.
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- 공지사항 섹션 -->
+                    <section class="section">
+                        <div class="notice-container">
+                            <div class="notice-title-area">
+                                <h2 class="section-title" onclick="changeSection('공지')">📢 공지사항</h2>
+                            </div>
+                            <div class="notice-list">
+                                <div class="notice-item" onclick="showNoticeDetail('사쿠나히메')">
+                                    <div class="notice-content">
+                                        <div class="notice-title">TV 애니메이션 "텐죠의 사쿠나히메" 콜라보 카페 개최 결정!</div>
+                                        <div class="notice-meta">
+                                            <span class="notice-category">이벤트</span>
+                                            <span class="notice-date">2024/9/26</span>
+                                        </div>
+                                    </div>
+                                    <div class="notice-thumbnail">🎮</div>
+                                </div>
+                                <div class="notice-item" onclick="showNoticeDetail('니치로')">
+                                    <div class="notice-content">
+                                        <div class="notice-title">「너의 옆 니치로 님」콜라보 카페 개최 결정!</div>
+                                        <div class="notice-meta">
+                                            <span class="notice-category">이벤트</span>
+                                            <span class="notice-date">2024/7/1</span>
+                                        </div>
+                                    </div>
+                                    <div class="notice-thumbnail">☕</div>
+                                </div>
+                                <div class="notice-item" onclick="showNoticeDetail('아틀라스')">
+                                    <div class="notice-content">
+                                        <div class="notice-title">아틀라스 페스 개최 기념 「아틀라스 브랜드 35주년 콜라보 카페」</div>
+                                        <div class="notice-meta">
+                                            <span class="notice-category">이벤트</span>
+                                            <span class="notice-date">2024/5/17</span>
+                                        </div>
+                                    </div>
+                                    <div class="notice-thumbnail">🎉</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 취급상품 섹션 -->
+                    <section class="section">
+                        <h2 class="section-title" onclick="changeSection('취급상품')">🃏 취급상품</h2>
+                        <div class="product-grid">
+                            <div class="product-item" onclick="handleProductClick('포켓몬')">
+                                <img class="product-header" src="images/pokemon.png" alt="포켓몬 카드">
+                                <div class="product-content">
+                                    <div class="product-subtitle">포켓몬 카드 게임</div>
+                                </div>
+                            </div>
+                            <div class="product-item" onclick="handleProductClick('원피스')">
+                                <img class="product-header" src="images/onepiece.png" alt="원피스 카드">
+                                <div class="product-content">
+                                    <div class="product-subtitle">원피스 카드 게임</div>
+                                </div>
+                            </div>
+                            <div class="product-item" onclick="handleProductClick('디지몬')">
+                                <img class="product-header" src="images/digimon.png" alt="디지몬 카드">
+                                <div class="product-content">
+                                    <div class="product-subtitle">디지몬 카드 게임</div>
+                                </div>
+                            </div>
+                            <div class="product-item" onclick="handleProductClick('울트라맨')">
+                                <img class="product-header" src="images/ultraman.png" alt="울트라맨 카드">
+                                <div class="product-content">
+                                    <div class="product-subtitle">울트라맨 카드 게임</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 찾아오시는 길 섹션 -->
+                    <section class="section">
+                        <h2 class="section-title" onclick="changeSection('찾아오시는 길')">📍 찾아오시는 길</h2>
+                        <div class="location-container">
+                            <div class="location-info">
+                                <h3>매장 정보</h3>
+                                <div class="info-item">
+                                    <div class="info-label">🏢 주소</div>
+                                    <div class="info-value">서울시 강남구 테헤란로 123, 2층</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">📞 전화번호</div>
+                                    <div class="info-value" onclick="callStore()" style="cursor: pointer; color: #1976d2;">02-1234-5678</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">🕐 영업시간</div>
+                                    <div class="info-value">평일 10:00 - 22:00<br>주말 10:00 - 20:00</div>
+                                </div>
+                            </div>
+                            <div class="location-map" onclick="showMap()">
+                                <img src="images/map.png" alt="매장 위치 지도">
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Section Content -->
+                <div id="sectionContent" class="hidden">
+                    <h2 id="sectionTitle" class="section-title"></h2>
+                    <p id="sectionText" style="font-size: 1.25rem; color: #666; margin-top: 24px;"></p>
+                </div>
+
+                <!-- Notice Detail Page -->
+                <div id="noticeDetail" class="hidden">
+                    <div class="notice-detail-header">
+                        <button onclick="goBackToMain()" class="back-button">← 돌아가기</button>
+                        <div class="notice-detail-meta">
+                            <span id="noticeDetailCategory" class="notice-category">이벤트</span>
+                            <span id="noticeDetailDate" class="notice-date"></span>
+                        </div>
+                    </div>
+                    <h2 id="noticeDetailTitle" class="notice-detail-title"></h2>
+                    <div id="noticeDetailContent" class="notice-detail-content">
+                        <div class="notice-detail-image">
+                            <div id="noticeDetailIcon" style="font-size: 4rem;">🎮</div>
+                        </div>
+                        <div id="noticeDetailText" class="notice-detail-text">
+                            <p>공지사항 상세 내용이 여기에 표시됩니다.</p>
+                        </div>
+                        <div class="notice-contact">
+                            <h4>문의하기</h4>
+                            <p>📞 전화: <span onclick="callStore()" style="cursor: pointer; color: #1976d2;">02-1234-5678</span></p>
+                            <p>📍 위치: 서울시 강남구 테헤란로 123, 2층</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <h2>CARD BASE</h2>
+            <p>최고의 TCG 경험을 제공하는 전문 매장</p>
+        </div>
+    </footer>
+
+    <script>
+        // 전역 변수
+        let currentSection = '메인';
+        let currentSlideIndex = 0;
+        const totalSlides = 3;
+        let slideInterval = null;
+
+        // 섹션 변경 함수
+        function changeSection(section) {
+            currentSection = section;
+            updateNavigation();
+            
+            const mainContent = document.getElementById('mainContent');
+            const sectionContent = document.getElementById('sectionContent');
+            const noticeDetail = document.getElementById('noticeDetail');
+            const sectionTitle = document.getElementById('sectionTitle');
+            const sectionText = document.getElementById('sectionText');
+
+            // 모든 콘텐츠 숨기기
+            mainContent.classList.add('hidden');
+            sectionContent.classList.add('hidden');
+            noticeDetail.classList.add('hidden');
+
+            if (section === '메인') {
+                mainContent.classList.remove('hidden');
+                startAutoSlide();
+            } else {
+                sectionContent.classList.remove('hidden');
+                sectionContent.classList.add('fade-in');
+                sectionTitle.textContent = section;
+                sectionText.textContent = getSectionContent(section);
+                stopAutoSlide();
+            }
+        }
+
+        // 섹션별 콘텐츠 반환
+        function getSectionContent(section) {
+            switch (section) {
+                case '소개':
+                    return 'CARD BASE는 2015년부터 운영해온 TCG 전문 매장입니다. 최신 카드 정보와 전문적인 상담을 통해 고객님께 최고의 TCG 경험을 제공합니다. 다양한 이벤트와 대회도 정기적으로 개최하고 있으니 많은 참여 바랍니다.';
+                case '공지':
+                    return '매장의 최신 소식과 이벤트 정보를 확인하실 수 있습니다. 새로운 카드 출시 정보와 특별 행사 안내를 놓치지 마세요!';
+                case '취급상품':
+                    return '포켓몬 TCG, 원피스 카드, 디지몬 카드, 울트라맨 카드 등 다양한 TCG를 취급하고 있습니다. 부스터팩부터 싱글카드, 덱케이스, 슬리브 등 관련 용품까지 모두 준비되어 있습니다.';
+                case '찾아오시는 길':
+                    return '강남역 3번 출구에서 도보로 5분 거리에 위치해 있어 교통이 매우 편리합니다. 주차공간도 확보되어 있으니 편리하게 방문하세요.';
+                default:
+                    return '';
+            }
+        }
+
+        // 네비게이션 업데이트
+        function updateNavigation() {
+            const navButtons = document.querySelectorAll('.nav-button');
+            navButtons.forEach(button => {
+                button.classList.remove('active');
+                if (button.textContent === currentSection) {
+                    button.classList.add('active');
+                }
+            });
+        }
+
+        // 모바일 메뉴 토글
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('mobileMenuOverlay');
+            menu.classList.toggle('open');
+            overlay.classList.toggle('open');
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('mobileMenuOverlay');
+            menu.classList.remove('open');
+            overlay.classList.remove('open');
+        }
+
+        // 슬라이더 기능
+        function goToSlide(index) {
+            const images = document.querySelectorAll('.slider-image');
+            const dots = document.querySelectorAll('.slider-dot');
+            
+            images.forEach(img => img.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            images[index].classList.add('active');
+            dots[index].classList.add('active');
+            
+            currentSlideIndex = index;
+        }
+
+        function nextSlide() {
+            const nextIndex = currentSlideIndex === totalSlides - 1 ? 0 : currentSlideIndex + 1;
+            goToSlide(nextIndex);
+        }
+
+        function previousSlide() {
+            const prevIndex = currentSlideIndex === 0 ? totalSlides - 1 : currentSlideIndex - 1;
+            goToSlide(prevIndex);
+        }
+
+        // 자동 슬라이드 관리
+        function startAutoSlide() {
+            if (slideInterval) {
+                clearInterval(slideInterval);
+            }
+            
+            if (currentSection === '메인') {
+                slideInterval = setInterval(() => {
+                    nextSlide();
+                }, 4000);
+            }
+        }
+
+        function stopAutoSlide() {
+            if (slideInterval) {
+                clearInterval(slideInterval);
+                slideInterval = null;
+            }
+        }
+
+        // 공지사항 상세 페이지 표시
+        function showNoticeDetail(noticeId) {
+            const mainContent = document.getElementById('mainContent');
+            const sectionContent = document.getElementById('sectionContent');
+            const noticeDetail = document.getElementById('noticeDetail');
+            
+            // 모든 콘텐츠 숨기기
+            mainContent.classList.add('hidden');
+            sectionContent.classList.add('hidden');
+            noticeDetail.classList.remove('hidden');
+            
+            const titleElement = document.getElementById('noticeDetailTitle');
+            const dateElement = document.getElementById('noticeDetailDate');
+            const iconElement = document.getElementById('noticeDetailIcon');
+            const textElement = document.getElementById('noticeDetailText');
+            
+            // 공지사항별 상세 내용 설정
+            switch(noticeId) {
+                case '사쿠나히메':
+                    titleElement.textContent = 'TV 애니메이션 "텐죠의 사쿠나히메" 콜라보 카페 개최 결정!';
+                    dateElement.textContent = '2024/9/26';
+                    iconElement.textContent = '🎮';
+                    textElement.innerHTML = '<p>TV 애니메이션 "텐죠의 사쿠나히메"와의 특별 콜라보 카페가 개최됩니다!</p>' +
+                        '<p><strong>개최 기간:</strong> 2024년 10월 1일 ~ 10월 31일</p>' +
+                        '<p><strong>운영 시간:</strong> 매일 10:00 ~ 20:00</p>' +
+                        '<p><strong>특별 메뉴:</strong> 사쿠나히메 테마 음료 및 디저트</p>' +
+                        '<p><strong>특전:</strong> 콜라보 굿즈 증정 (선착순)</p>' +
+                        '<p>애니메이션의 세계관을 재현한 특별한 공간에서 색다른 경험을 해보세요!</p>';
+                    break;
+                case '니치로':
+                    titleElement.textContent = '「너의 옆 니치로 님」콜라보 카페 개최 결정!';
+                    dateElement.textContent = '2024/7/1';
+                    iconElement.textContent = '☕';
+                    textElement.innerHTML = '<p>"너의 옆 니치로 님"과의 특별 콜라보 카페가 찾아옵니다!</p>' +
+                        '<p><strong>개최 기간:</strong> 2024년 7월 15일 ~ 8월 15일</p>' +
+                        '<p><strong>운영 시간:</strong> 매일 11:00 ~ 21:00</p>' +
+                        '<p><strong>특별 메뉴:</strong> 캐릭터 테마 음료 및 케이크</p>' +
+                        '<p><strong>특전:</strong> 한정판 굿즈 및 포토존 운영</p>' +
+                        '<p>팬들을 위한 특별한 이벤트도 준비되어 있으니 놓치지 마세요!</p>';
+                    break;
+                case '아틀라스':
+                    titleElement.textContent = '아틀라스 페스 개최 기념 「아틀라스 브랜드 35주년 콜라보 카페」';
+                    dateElement.textContent = '2024/5/17';
+                    iconElement.textContent = '🎉';
+                    textElement.innerHTML = '<p>아틀라스 브랜드 35주년을 기념하는 특별 콜라보 카페입니다!</p>' +
+                        '<p><strong>개최 기간:</strong> 2024년 5월 20일 ~ 6월 20일</p>' +
+                        '<p><strong>운영 시간:</strong> 매일 10:00 ~ 22:00</p>' +
+                        '<p><strong>특별 메뉴:</strong> 아틀라스 게임 테마 메뉴</p>' +
+                        '<p><strong>특전:</strong> 35주년 기념 굿즈 및 게임 체험</p>' +
+                        '<p>35년간의 아틀라스 게임 역사를 한눈에 볼 수 있는 전시도 함께 진행됩니다.</p>';
+                    break;
+                default:
+                    titleElement.textContent = '공지사항';
+                    dateElement.textContent = '';
+                    iconElement.textContent = '📢';
+                    textElement.innerHTML = '<p>공지사항 상세 내용입니다.</p>';
+            }
+            
+            stopAutoSlide();
+        }
+
+        // 메인으로 돌아가기
+        function goBackToMain() {
+            const mainContent = document.getElementById('mainContent');
+            const sectionContent = document.getElementById('sectionContent');
+            const noticeDetail = document.getElementById('noticeDetail');
+            
+            noticeDetail.classList.add('hidden');
+            sectionContent.classList.add('hidden');
+            mainContent.classList.remove('hidden');
+            
+            currentSection = '메인';
+            updateNavigation();
+            startAutoSlide();
+        }
+
+        // 상품 카드 클릭 이벤트
+        function handleProductClick(productName) {
+            alert(productName + ' 카드에 대한 자세한 정보는 매장에서 문의해 주세요!\n\n📞 전화: 02-1234-5678\n📍 위치: 강남역 3번 출구 도보 5분');
+        }
+
+        // 전화 걸기 기능
+        function callStore() {
+            if (confirm('매장에 전화를 걸겠습니까?\n📞 02-1234-5678')) {
+                window.location.href = 'tel:02-1234-5678';
+            }
+        }
+
+        // 지도 보기
+        function showMap() {
+            alert('🗺️ 지도 보기\n\n서울시 강남구 테헤란로 123, 2층\n\n실제 서비스에서는 구글 맵스나 네이버 지도가 열립니다.');
+        }
+
+        // 페이지 가시성 변경 감지
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) {
+                stopAutoSlide();
+            } else if (currentSection === '메인') {
+                startAutoSlide();
+            }
+        });
+
+        // 키보드 네비게이션
+        document.addEventListener('keydown', function(e) {
+            if (currentSection === '메인') {
+                if (e.key === 'ArrowLeft') {
+                    previousSlide();
+                } else if (e.key === 'ArrowRight') {
+                    nextSlide();
+                }
+            }
+            
+            if (e.key === 'Escape') {
+                closeMobileMenu();
+            }
+        });
+
+        // 터치/스와이프 지원
+        let startX = 0;
+        let startY = 0;
+
+        document.addEventListener('touchstart', function(e) {
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+        });
+
+        document.addEventListener('touchend', function(e) {
+            if (!startX || !startY) return;
+            
+            const endX = e.changedTouches[0].clientX;
+            const endY = e.changedTouches[0].clientY;
+            
+            const diffX = startX - endX;
+            const diffY = startY - endY;
+            
+            if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+                if (currentSection === '메인') {
+                    if (diffX > 0) {
+                        nextSlide();
+                    } else {
+                        previousSlide();
+                    }
+                }
+            }
+            
+            startX = 0;
+            startY = 0;
+        });
+
+        // 초기화
+        document.addEventListener('DOMContentLoaded', function() {
+            updateNavigation();
+            startAutoSlide();
+            
+            // 페이드인 애니메이션 트리거
+            const sections = document.querySelectorAll('.section');
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            if ('IntersectionObserver' in window) {
+                const sectionObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('fade-in');
+                        }
+                    });
+                }, observerOptions);
+                
+                sections.forEach(section => sectionObserver.observe(section));
+            }
+        });
+
+        // 페이지 로딩 완료
+        window.addEventListener('load', function() {
+            console.log('CARD BASE 웹사이트가 성공적으로 로드되었습니다.');
+        });
+
+        // 에러 핸들링
+        window.addEventListener('error', function(e) {
+            console.error('웹사이트 오류 발생:', e.error);
+        });
+    </script>
+</body>
+</html>
