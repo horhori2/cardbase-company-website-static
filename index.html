@@ -248,6 +248,15 @@
             right: 16px;
         }
 
+        /* Page System */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
         /* Sections */
         .section {
             margin-bottom: 48px;
@@ -399,6 +408,39 @@
             color: #666;
         }
 
+        /* Stats Box */
+        .stats-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .stats-box span {
+            color: #1976d2;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Back Button */
+        .back-button {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            color: #666;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            margin-bottom: 24px;
+        }
+
+        .back-button:hover {
+            background: #e9ecef;
+            color: #333;
+        }
+
         /* Location Section */
         .location-container {
             display: grid;
@@ -460,27 +502,7 @@
             object-position: center;
         }
 
-        /* Footer */
-        .footer {
-            background: linear-gradient(135deg, #424242 0%, #212121 100%);
-            color: white;
-            padding: 40px 0;
-            margin-top: 48px;
-            text-align: center;
-        }
-
-        .footer h2 {
-            font-weight: 600;
-            margin-bottom: 16px;
-            font-size: 1.8rem;
-        }
-
-        .footer p {
-            color: rgba(255,255,255,0.8);
-            font-size: 1.1rem;
-        }
-
-        /* Notice Detail Page */
+        /* Notice Detail */
         .notice-detail-header {
             display: flex;
             justify-content: space-between;
@@ -488,22 +510,6 @@
             margin-bottom: 24px;
             padding-bottom: 16px;
             border-bottom: 1px solid #eee;
-        }
-
-        .back-button {
-            background: #f8f9fa;
-            border: 1px solid #dee2e6;
-            color: #666;
-            padding: 8px 16px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            transition: all 0.3s;
-        }
-
-        .back-button:hover {
-            background: #e9ecef;
-            color: #333;
         }
 
         .notice-detail-title {
@@ -549,6 +555,26 @@
         .notice-contact p {
             margin-bottom: 8px;
             color: #666;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #424242 0%, #212121 100%);
+            color: white;
+            padding: 40px 0;
+            margin-top: 48px;
+            text-align: center;
+        }
+
+        .footer h2 {
+            font-weight: 600;
+            margin-bottom: 16px;
+            font-size: 1.8rem;
+        }
+
+        .footer p {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.1rem;
         }
 
         /* Utility Classes */
@@ -638,14 +664,14 @@
     <header class="header">
         <div class="container">
             <div class="toolbar">
-                <h1 class="logo" onclick="changeSection('메인')">CARD BASE</h1>
+                <h1 class="logo" onclick="showPage('main')">CARD BASE</h1>
                 
                 <!-- Desktop Navigation -->
                 <nav class="nav-desktop">
-                    <button class="nav-button" onclick="changeSection('소개')">소개</button>
-                    <button class="nav-button" onclick="changeSection('공지')">공지</button>
-                    <button class="nav-button" onclick="changeSection('취급상품')">취급상품</button>
-                    <button class="nav-button" onclick="changeSection('찾아오시는 길')">찾아오시는 길</button>
+                    <button class="nav-button" onclick="showPage('intro')">소개</button>
+                    <button class="nav-button" onclick="showPage('notices')">공지</button>
+                    <button class="nav-button" onclick="showPage('products')">취급상품</button>
+                    <button class="nav-button" onclick="showPage('location')">찾아오시는 길</button>
                 </nav>
 
                 <!-- Mobile Menu Button -->
@@ -658,22 +684,22 @@
     <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="closeMobileMenu()"></div>
     <div class="mobile-menu" id="mobileMenu">
         <div style="padding: 16px 0;">
-            <div class="mobile-menu-item" onclick="changeSection('소개'); closeMobileMenu();">
+            <div class="mobile-menu-item" onclick="showPage('intro'); closeMobileMenu();">
                 <span class="mobile-menu-icon">🏪</span>
                 <span>소개</span>
                 <span style="margin-left: auto; color: #666;">›</span>
             </div>
-            <div class="mobile-menu-item" onclick="changeSection('공지'); closeMobileMenu();">
+            <div class="mobile-menu-item" onclick="showPage('notices'); closeMobileMenu();">
                 <span class="mobile-menu-icon">📢</span>
                 <span>공지</span>
                 <span style="margin-left: auto; color: #666;">›</span>
             </div>
-            <div class="mobile-menu-item" onclick="changeSection('취급상품'); closeMobileMenu();">
+            <div class="mobile-menu-item" onclick="showPage('products'); closeMobileMenu();">
                 <span class="mobile-menu-icon">📦</span>
                 <span>취급상품</span>
                 <span style="margin-left: auto; color: #666;">›</span>
             </div>
-            <div class="mobile-menu-item" onclick="changeSection('찾아오시는 길'); closeMobileMenu();">
+            <div class="mobile-menu-item" onclick="showPage('location'); closeMobileMenu();">
                 <span class="mobile-menu-icon">📍</span>
                 <span>찾아오시는 길</span>
                 <span style="margin-left: auto; color: #666;">›</span>
@@ -685,8 +711,9 @@
     <main class="main-content">
         <div class="container">
             <div class="content-paper fade-in">
-                <!-- Main Page Content -->
-                <div id="mainContent">
+                
+                <!-- Main Page -->
+                <div id="mainPage" class="page active">
                     <!-- Image Slider -->
                     <div class="slider-container">
                         <div class="slider-image active">이미지 슬라이드 1</div>
@@ -705,7 +732,7 @@
 
                     <!-- 소개 섹션 -->
                     <section class="section">
-                        <h2 class="section-title" onclick="changeSection('소개')">✨ 매장 소개</h2>
+                        <h2 class="section-title" onclick="showPage('intro')">✨ 매장 소개</h2>
                         <div class="intro-content">
                             <p class="intro-text">
                                 CARD BASE는 최고의 TCG 경험을 제공하는 전문 매장입니다.<br>
@@ -719,77 +746,25 @@
                     <section class="section">
                         <div class="notice-container">
                             <div class="notice-title-area">
-                                <h2 class="section-title" onclick="changeSection('공지')">📢 공지사항</h2>
+                                <h2 class="section-title" onclick="showPage('notices')">📢 공지사항</h2>
                             </div>
-                            <div class="notice-list">
-                                <div class="notice-item" onclick="showNoticeDetail('사쿠나히메')">
-                                    <div class="notice-content">
-                                        <div class="notice-title">TV 애니메이션 "텐죠의 사쿠나히메" 콜라보 카페 개최 결정!</div>
-                                        <div class="notice-meta">
-                                            <span class="notice-category">이벤트</span>
-                                            <span class="notice-date">2024/9/26</span>
-                                        </div>
-                                    </div>
-                                    <div class="notice-thumbnail">🎮</div>
-                                </div>
-                                <div class="notice-item" onclick="showNoticeDetail('니치로')">
-                                    <div class="notice-content">
-                                        <div class="notice-title">「너의 옆 니치로 님」콜라보 카페 개최 결정!</div>
-                                        <div class="notice-meta">
-                                            <span class="notice-category">이벤트</span>
-                                            <span class="notice-date">2024/7/1</span>
-                                        </div>
-                                    </div>
-                                    <div class="notice-thumbnail">☕</div>
-                                </div>
-                                <div class="notice-item" onclick="showNoticeDetail('아틀라스')">
-                                    <div class="notice-content">
-                                        <div class="notice-title">아틀라스 페스 개최 기념 「아틀라스 브랜드 35주년 콜라보 카페」</div>
-                                        <div class="notice-meta">
-                                            <span class="notice-category">이벤트</span>
-                                            <span class="notice-date">2024/5/17</span>
-                                        </div>
-                                    </div>
-                                    <div class="notice-thumbnail">🎉</div>
-                                </div>
+                            <div class="notice-list" id="mainNoticeList">
+                                <!-- 최신 3개 공지만 표시 -->
                             </div>
                         </div>
                     </section>
 
                     <!-- 취급상품 섹션 -->
                     <section class="section">
-                        <h2 class="section-title" onclick="changeSection('취급상품')">🃏 취급상품</h2>
-                        <div class="product-grid">
-                            <div class="product-item" onclick="handleProductClick('포켓몬')">
-                                <img class="product-header" src="images/pokemon.png" alt="포켓몬 카드">
-                                <div class="product-content">
-                                    <div class="product-subtitle">포켓몬 카드 게임</div>
-                                </div>
-                            </div>
-                            <div class="product-item" onclick="handleProductClick('원피스')">
-                                <img class="product-header" src="images/onepiece.png" alt="원피스 카드">
-                                <div class="product-content">
-                                    <div class="product-subtitle">원피스 카드 게임</div>
-                                </div>
-                            </div>
-                            <div class="product-item" onclick="handleProductClick('디지몬')">
-                                <img class="product-header" src="images/digimon.png" alt="디지몬 카드">
-                                <div class="product-content">
-                                    <div class="product-subtitle">디지몬 카드 게임</div>
-                                </div>
-                            </div>
-                            <div class="product-item" onclick="handleProductClick('울트라맨')">
-                                <img class="product-header" src="images/ultraman.png" alt="울트라맨 카드">
-                                <div class="product-content">
-                                    <div class="product-subtitle">울트라맨 카드 게임</div>
-                                </div>
-                            </div>
+                        <h2 class="section-title" onclick="showPage('products')">🃏 취급상품</h2>
+                        <div class="product-grid" id="mainProductGrid">
+                            <!-- 메인 4개 상품이 여기에 표시 -->
                         </div>
                     </section>
 
                     <!-- 찾아오시는 길 섹션 -->
                     <section class="section">
-                        <h2 class="section-title" onclick="changeSection('찾아오시는 길')">📍 찾아오시는 길</h2>
+                        <h2 class="section-title" onclick="showPage('location')">📍 찾아오시는 길</h2>
                         <div class="location-container">
                             <div class="location-info">
                                 <h3>매장 정보</h3>
@@ -813,16 +788,84 @@
                     </section>
                 </div>
 
-                <!-- Section Content -->
-                <div id="sectionContent" class="hidden">
-                    <h2 id="sectionTitle" class="section-title"></h2>
-                    <p id="sectionText" style="font-size: 1.25rem; color: #666; margin-top: 24px;"></p>
+                <!-- Intro Page -->
+                <div id="introPage" class="page">
+                    <button onclick="showPage('main')" class="back-button">← 메인으로 돌아가기</button>
+                    <h2 class="section-title">✨ 매장 소개</h2>
+                    <div class="intro-content">
+                        <p class="intro-text">
+                            CARD BASE는 2025년부터 운영해온 TCG 전문 매장입니다.<br><br>
+                            최신 카드 정보와 전문적인 상담을 통해 고객님께 최고의 TCG 경험을 제공합니다.<br>
+                            다양한 이벤트와 대회도 정기적으로 개최하고 있으니 많은 참여 바랍니다.<br><br>
+                            강남역 3번 출구에서 도보로 5분 거리에 위치해 있어 교통이 매우 편리하며,<br>
+                            주차공간도 확보되어 있어 편리하게 방문하실 수 있습니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Notices Page -->
+                <div id="noticesPage" class="page">
+                    <button onclick="showPage('main')" class="back-button">← 메인으로 돌아가기</button>
+                    <h2 class="section-title">📢 공지사항</h2>
+                    <p style="font-size: 1.1rem; color: #666; margin-bottom: 24px;">
+                        매장의 최신 소식과 이벤트 정보를 확인하실 수 있습니다. 새로운 카드 출시 정보와 특별 행사 안내를 놓치지 마세요!
+                    </p>
+                    <div class="stats-box">
+                        전체 <span id="totalNoticeCount">0</span>개의 공지사항이 있습니다.
+                    </div>
+                    <div class="notice-list" id="fullNoticeList">
+                        <!-- 전체 공지사항이 여기에 표시 -->
+                    </div>
+                </div>
+
+                <!-- Products Page -->
+                <div id="productsPage" class="page">
+                    <button onclick="showPage('main')" class="back-button">← 메인으로 돌아가기</button>
+                    <h2 class="section-title">🃏 취급상품</h2>
+                    <p style="font-size: 1.1rem; color: #666; margin-bottom: 24px;">
+                        포켓몬 TCG, 원피스 카드, 디지몬 카드, 울트라맨 카드 등 다양한 TCG를 취급하고 있습니다. 부스터팩부터 싱글카드, 덱케이스, 슬리브 등 관련 용품까지 모두 준비되어 있습니다.
+                    </p>
+                    <div class="stats-box">
+                        총 <span id="totalProductCount">0</span>개의 상품을 취급하고 있습니다.
+                    </div>
+                    <div class="product-grid" id="fullProductGrid">
+                        <!-- 전체 상품이 여기에 표시 -->
+                    </div>
+                </div>
+
+                <!-- Location Page -->
+                <div id="locationPage" class="page">
+                    <button onclick="showPage('main')" class="back-button">← 메인으로 돌아가기</button>
+                    <h2 class="section-title">📍 찾아오시는 길</h2>
+                    <p style="font-size: 1.1rem; color: #666; margin-bottom: 24px;">
+                        강남역 3번 출구에서 도보로 5분 거리에 위치해 있어 교통이 매우 편리합니다. 주차공간도 확보되어 있으니 편리하게 방문하세요.
+                    </p>
+                    <div class="location-container">
+                        <div class="location-info">
+                            <h3>매장 정보</h3>
+                            <div class="info-item">
+                                <div class="info-label">🏢 주소</div>
+                                <div class="info-value">서울시 강남구 테헤란로 123, 2층</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">📞 전화번호</div>
+                                <div class="info-value" onclick="callStore()" style="cursor: pointer; color: #1976d2;">02-1234-5678</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">🕐 영업시간</div>
+                                <div class="info-value">평일 10:00 - 22:00<br>주말 10:00 - 20:00</div>
+                            </div>
+                        </div>
+                        <div class="location-map" onclick="showMap()">
+                            <img src="images/map.png" alt="매장 위치 지도">
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Notice Detail Page -->
-                <div id="noticeDetail" class="hidden">
+                <div id="noticeDetailPage" class="page">
                     <div class="notice-detail-header">
-                        <button onclick="goBackToMain()" class="back-button">← 돌아가기</button>
+                        <button onclick="goBackFromNoticeDetail()" class="back-button">← 돌아가기</button>
                         <div class="notice-detail-meta">
                             <span id="noticeDetailCategory" class="notice-category">이벤트</span>
                             <span id="noticeDetailDate" class="notice-date"></span>
@@ -843,6 +886,7 @@
                         </div>
                     </div>
                 </div>
+
             </div>
         </div>
     </main>
@@ -856,68 +900,311 @@
     </footer>
 
     <script>
+        // 공지사항 데이터
+        const noticeData = [
+            {
+                id: 'onepiece-op08',
+                title: '원피스 OP08 두 전설 부스터 팩 구매 프로모션 진행',
+                category: '이벤트',
+                date: '2025/9/20',
+                thumbnail: '🎮',
+                content: {
+                    icon: '🎮',
+                    text: '<p>OPK-08 부스터 팩 두 전설 발매를 기념하여 구매 프로모션을 실시!</p>' +
+                        '<p><strong>실시 기간:</strong> 2025년 9월 19일(금) ~ 소진 시 까지</p>' +
+                        '<p>원피스 카드게임 관련 상품 12,000원 이상 구매마다 [프로모션 팩 2025 Vol.1] 1팩 증정</p>'
+                }
+            },
+            {
+                id: 'busan-open',
+                title: '카드베이스 부산점 오픈!',
+                category: '이벤트',
+                date: '2025/9/20',
+                thumbnail: '🎉',
+                content: {
+                    icon: '🎉',
+                    text: '<p>카드베이스 부산점이 오픈하였습니다.</p>' +
+                        '<p><strong>오픈 일시:</strong> 2025년 9월 20일 토요일</p>' +
+                        '<p><strong>운영 시간:</strong> 매일 12:00 ~ 21:00</p>' +
+                        '<p>앞으로 잘 부탁드립니다. 감사합니다.</p>'
+                }
+            },
+            {
+                id: 'pokemon-legend',
+                title: '포켓몬 카드 게임 신규 확장팩 "레전드의 귀환" 출시!',
+                category: '신상품',
+                date: '2025/9/15',
+                thumbnail: '⚡',
+                content: {
+                    icon: '⚡',
+                    text: '<p>포켓몬 카드 게임 신규 확장팩 "레전드의 귀환"이 출시되었습니다!</p>' +
+                        '<p><strong>출시일:</strong> 2025년 9월 15일</p>' +
+                        '<p><strong>특징:</strong> 전설의 포켓몬들이 새로운 능력으로 돌아왔습니다</p>' +
+                        '<p><strong>예약 특전:</strong> 선착순 100명에게 특별 프로모 카드 증정</p>'
+                }
+            },
+            {
+                id: 'holiday-notice',
+                title: '추석 연휴 매장 운영 안내',
+                category: '공지',
+                date: '2025/9/10',
+                thumbnail: '🏮',
+                content: {
+                    icon: '🏮',
+                    text: '<p>추석 연휴 매장 운영 일정을 안내드립니다.</p>' +
+                        '<p><strong>휴무 기간:</strong> 2025년 9월 16일(월) ~ 9월 18일(수)</p>' +
+                        '<p><strong>정상 운영:</strong> 2025년 9월 19일(목)부터</p>' +
+                        '<p>연휴 기간 중 문의사항은 온라인으로 남겨주시면 연휴 후 순차적으로 답변드리겠습니다.</p>'
+                }
+            },
+            {
+                id: 'digimon-tournament',
+                title: '디지몬 카드 게임 월간 토너먼트 개최',
+                category: '이벤트',
+                date: '2025/9/5',
+                thumbnail: '🏆',
+                content: {
+                    icon: '🏆',
+                    text: '<p>디지몬 카드 게임 월간 토너먼트를 개최합니다!</p>' +
+                        '<p><strong>일시:</strong> 2025년 9월 28일 (토) 14:00</p>' +
+                        '<p><strong>참가비:</strong> 10,000원</p>' +
+                        '<p><strong>상금:</strong> 1위 50,000원, 2위 30,000원, 3위 20,000원</p>' +
+                        '<p><strong>참가 신청:</strong> 매장 방문 또는 전화 접수</p>'
+                }
+            },
+            {
+                id: 'summer-sale',
+                title: '여름 대할인 이벤트 진행중!',
+                category: '이벤트',
+                date: '2025/8/20',
+                thumbnail: '🌞',
+                content: {
+                    icon: '🌞',
+                    text: '<p>무더운 여름을 시원하게! 대할인 이벤트가 진행중입니다.</p>' +
+                        '<p><strong>할인 기간:</strong> 2025년 8월 20일 ~ 8월 31일</p>' +
+                        '<p><strong>할인 내용:</strong> 전 상품 10~30% 할인</p>' +
+                        '<p><strong>특별 혜택:</strong> 5만원 이상 구매시 무료배송</p>' +
+                        '<p>이 기회를 놓치지 마세요!</p>'
+                }
+            }
+        ];
+
+        // 상품 데이터 (URL 포함)
+        const productData = [
+            {
+                name: '포켓몬',
+                subtitle: '포켓몬 카드 게임',
+                image: 'images/pokemon.png',
+                url: 'https://pokemoncard.co.kr/main',
+                isMain: true
+            },
+            {
+                name: '원피스',
+                subtitle: '원피스 카드 게임',
+                image: 'images/onepiece.png',
+                url: 'https://onepiece-cardgame.kr/',
+                isMain: true
+            },
+            {
+                name: '디지몬',
+                subtitle: '디지몬 카드 게임',
+                image: 'images/digimon.png',
+                url: 'https://digimoncard.co.kr/',
+                isMain: true
+            },
+            {
+                name: '울트라맨',
+                subtitle: '울트라맨 카드 게임',
+                image: 'images/ultraman.png',
+                url: 'https://ultraman-cardgame.com/page/kr/top',
+                isMain: true
+            },
+            {
+                name: '유희왕',
+                subtitle: '유희왕 OCG',
+                image: 'images/yugioh.png',
+                url: 'https://www.konami.com/yugioh/ocg/',
+                isMain: false
+            },
+            {
+                name: 'MTG',
+                subtitle: 'Magic: The Gathering',
+                image: 'images/mtg.png',
+                url: 'https://magic.wizards.com/ko',
+                isMain: false
+            },
+            {
+                name: '섀도우버스',
+                subtitle: 'Shadowverse EVOLVE',
+                image: 'images/shadowverse.png',
+                url: 'https://shadowverse-evolve.com/',
+                isMain: false
+            },
+            {
+                name: '바이스 슈바르츠',
+                subtitle: 'Weiß Schwarz',
+                image: 'images/weiss.png',
+                url: 'https://www.ws-tcg.com/',
+                isMain: false
+            },
+            {
+                name: '카드파이트 뱅가드',
+                subtitle: 'CARDFIGHT!! VANGUARD',
+                image: 'images/vanguard.png',
+                url: 'https://cf-vanguard.com/',
+                isMain: false
+            },
+            {
+                name: '버디파이트',
+                subtitle: 'Future Card Buddyfight',
+                image: 'images/buddyfight.png',
+                url: 'https://buddyfight.com/',
+                isMain: false
+            },
+            {
+                name: '배틀 스피리츠',
+                subtitle: 'Battle Spirits',
+                image: 'images/battlespirits.png',
+                url: 'https://www.battlespirits.com/',
+                isMain: false
+            },
+            {
+                name: '드래곤볼 슈퍼',
+                subtitle: 'Dragon Ball Super Card Game',
+                image: 'images/dragonball.png',
+                url: 'https://www.dbs-cardgame.com/',
+                isMain: false
+            }
+        ];
+
         // 전역 변수
-        let currentSection = '메인';
+        let currentPage = 'main';
         let currentSlideIndex = 0;
-        const totalSlides = 3;
         let slideInterval = null;
+        let previousPage = 'main';
 
-        // 섹션 변경 함수
-        function changeSection(section) {
-            currentSection = section;
-            updateNavigation();
-            
-            const mainContent = document.getElementById('mainContent');
-            const sectionContent = document.getElementById('sectionContent');
-            const noticeDetail = document.getElementById('noticeDetail');
-            const sectionTitle = document.getElementById('sectionTitle');
-            const sectionText = document.getElementById('sectionText');
+        // 페이지 표시 함수
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
 
-            // 모든 콘텐츠 숨기기
-            mainContent.classList.add('hidden');
-            sectionContent.classList.add('hidden');
-            noticeDetail.classList.add('hidden');
+            const targetPage = document.getElementById(pageId + 'Page');
+            if (targetPage) {
+                targetPage.classList.add('active');
+                currentPage = pageId;
+                updateNavigation();
 
-            if (section === '메인') {
-                mainContent.classList.remove('hidden');
-                startAutoSlide();
-            } else {
-                sectionContent.classList.remove('hidden');
-                sectionContent.classList.add('fade-in');
-                sectionTitle.textContent = section;
-                sectionText.textContent = getSectionContent(section);
-                stopAutoSlide();
+                if (pageId === 'main') {
+                    startAutoSlide();
+                } else {
+                    stopAutoSlide();
+                    if (pageId === 'notices') {
+                        renderFullNoticeList();
+                    } else if (pageId === 'products') {
+                        renderFullProductList();
+                    }
+                }
             }
         }
 
-        // 섹션별 콘텐츠 반환
-        function getSectionContent(section) {
-            switch (section) {
-                case '소개':
-                    return 'CARD BASE는 2015년부터 운영해온 TCG 전문 매장입니다. 최신 카드 정보와 전문적인 상담을 통해 고객님께 최고의 TCG 경험을 제공합니다. 다양한 이벤트와 대회도 정기적으로 개최하고 있으니 많은 참여 바랍니다.';
-                case '공지':
-                    return '매장의 최신 소식과 이벤트 정보를 확인하실 수 있습니다. 새로운 카드 출시 정보와 특별 행사 안내를 놓치지 마세요!';
-                case '취급상품':
-                    return '포켓몬 TCG, 원피스 카드, 디지몬 카드, 울트라맨 카드 등 다양한 TCG를 취급하고 있습니다. 부스터팩부터 싱글카드, 덱케이스, 슬리브 등 관련 용품까지 모두 준비되어 있습니다.';
-                case '찾아오시는 길':
-                    return '강남역 3번 출구에서 도보로 5분 거리에 위치해 있어 교통이 매우 편리합니다. 주차공간도 확보되어 있으니 편리하게 방문하세요.';
-                default:
-                    return '';
-            }
+        // 공지사항 렌더링
+        function renderNoticeList(container, notices) {
+            container.innerHTML = notices.map(notice => `
+                <div class="notice-item" onclick="showNoticeDetail('${notice.id}')">
+                    <div class="notice-content">
+                        <div class="notice-title">${notice.title}</div>
+                        <div class="notice-meta">
+                            <span class="notice-category">${notice.category}</span>
+                            <span class="notice-date">${notice.date}</span>
+                        </div>
+                    </div>
+                    <div class="notice-thumbnail">${notice.thumbnail}</div>
+                </div>
+            `).join('');
+        }
+
+        // 상품 렌더링 (URL 포함)
+        function renderProductGrid(container, products) {
+            container.innerHTML = products.map(product => `
+                <div class="product-item" onclick="handleProductClick('${product.name}')">
+                    <img class="product-header" src="${product.image}" alt="${product.name} 카드">
+                    <div class="product-content">
+                        <div class="product-subtitle">${product.subtitle}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 전체 공지사항 렌더링
+        function renderFullNoticeList() {
+            const fullNoticeList = document.getElementById('fullNoticeList');
+            const totalNoticeCount = document.getElementById('totalNoticeCount');
+            renderNoticeList(fullNoticeList, noticeData);
+            totalNoticeCount.textContent = noticeData.length;
+        }
+
+        // 전체 상품 렌더링
+        function renderFullProductList() {
+            const fullProductGrid = document.getElementById('fullProductGrid');
+            const totalProductCount = document.getElementById('totalProductCount');
+            renderProductGrid(fullProductGrid, productData);
+            totalProductCount.textContent = productData.length;
+        }
+
+        // 상품 클릭 이벤트 (공식 홈페이지로 이동)
+        function handleProductClick(productName) {
+            const product = productData.find(p => p.name === productName);
+            window.open(product.url, '_blank');
+            // if (product && product.url) {
+            //     if (confirm(`${product.name} 공식 홈페이지로 이동하시겠습니까?\n\n새 탭에서 ${product.url}이 열립니다.`)) {
+            //         window.open(product.url, '_blank');
+            //     }
+            // } else {
+            //     alert(productName + ' 카드에 대한 자세한 정보는 매장에서 문의해 주세요!\n\n📞 전화: 02-1234-5678\n📍 위치: 강남역 3번 출구 도보 5분');
+            // }
+        }
+
+        // 공지사항 상세 표시
+        function showNoticeDetail(noticeId) {
+            const notice = noticeData.find(n => n.id === noticeId);
+            if (!notice) return;
+
+            previousPage = currentPage;
+            
+            document.getElementById('noticeDetailTitle').textContent = notice.title;
+            document.getElementById('noticeDetailDate').textContent = notice.date;
+            document.getElementById('noticeDetailCategory').textContent = notice.category;
+            document.getElementById('noticeDetailIcon').textContent = notice.content.icon;
+            document.getElementById('noticeDetailText').innerHTML = notice.content.text;
+            
+            showPage('noticeDetail');
+        }
+
+        // 공지사항 상세에서 돌아가기
+        function goBackFromNoticeDetail() {
+            showPage(previousPage);
         }
 
         // 네비게이션 업데이트
         function updateNavigation() {
             const navButtons = document.querySelectorAll('.nav-button');
+            const pageNames = {
+                'main': '메인',
+                'intro': '소개',
+                'notices': '공지',
+                'products': '취급상품',
+                'location': '찾아오시는 길'
+            };
+
             navButtons.forEach(button => {
                 button.classList.remove('active');
-                if (button.textContent === currentSection) {
+                if (button.textContent === pageNames[currentPage]) {
                     button.classList.add('active');
                 }
             });
         }
 
-        // 모바일 메뉴 토글
+        // 모바일 메뉴
         function toggleMobileMenu() {
             const menu = document.getElementById('mobileMenu');
             const overlay = document.getElementById('mobileMenuOverlay');
@@ -947,25 +1234,20 @@
         }
 
         function nextSlide() {
-            const nextIndex = currentSlideIndex === totalSlides - 1 ? 0 : currentSlideIndex + 1;
+            const nextIndex = currentSlideIndex === 2 ? 0 : currentSlideIndex + 1;
             goToSlide(nextIndex);
         }
 
         function previousSlide() {
-            const prevIndex = currentSlideIndex === 0 ? totalSlides - 1 : currentSlideIndex - 1;
+            const prevIndex = currentSlideIndex === 0 ? 2 : currentSlideIndex - 1;
             goToSlide(prevIndex);
         }
 
-        // 자동 슬라이드 관리
+        // 자동 슬라이드
         function startAutoSlide() {
-            if (slideInterval) {
-                clearInterval(slideInterval);
-            }
-            
-            if (currentSection === '메인') {
-                slideInterval = setInterval(() => {
-                    nextSlide();
-                }, 4000);
+            if (slideInterval) clearInterval(slideInterval);
+            if (currentPage === 'main') {
+                slideInterval = setInterval(nextSlide, 4000);
             }
         }
 
@@ -976,188 +1258,57 @@
             }
         }
 
-        // 공지사항 상세 페이지 표시
-        function showNoticeDetail(noticeId) {
-            const mainContent = document.getElementById('mainContent');
-            const sectionContent = document.getElementById('sectionContent');
-            const noticeDetail = document.getElementById('noticeDetail');
-            
-            // 모든 콘텐츠 숨기기
-            mainContent.classList.add('hidden');
-            sectionContent.classList.add('hidden');
-            noticeDetail.classList.remove('hidden');
-            
-            const titleElement = document.getElementById('noticeDetailTitle');
-            const dateElement = document.getElementById('noticeDetailDate');
-            const iconElement = document.getElementById('noticeDetailIcon');
-            const textElement = document.getElementById('noticeDetailText');
-            
-            // 공지사항별 상세 내용 설정
-            switch(noticeId) {
-                case '사쿠나히메':
-                    titleElement.textContent = 'TV 애니메이션 "텐죠의 사쿠나히메" 콜라보 카페 개최 결정!';
-                    dateElement.textContent = '2024/9/26';
-                    iconElement.textContent = '🎮';
-                    textElement.innerHTML = '<p>TV 애니메이션 "텐죠의 사쿠나히메"와의 특별 콜라보 카페가 개최됩니다!</p>' +
-                        '<p><strong>개최 기간:</strong> 2024년 10월 1일 ~ 10월 31일</p>' +
-                        '<p><strong>운영 시간:</strong> 매일 10:00 ~ 20:00</p>' +
-                        '<p><strong>특별 메뉴:</strong> 사쿠나히메 테마 음료 및 디저트</p>' +
-                        '<p><strong>특전:</strong> 콜라보 굿즈 증정 (선착순)</p>' +
-                        '<p>애니메이션의 세계관을 재현한 특별한 공간에서 색다른 경험을 해보세요!</p>';
-                    break;
-                case '니치로':
-                    titleElement.textContent = '「너의 옆 니치로 님」콜라보 카페 개최 결정!';
-                    dateElement.textContent = '2024/7/1';
-                    iconElement.textContent = '☕';
-                    textElement.innerHTML = '<p>"너의 옆 니치로 님"과의 특별 콜라보 카페가 찾아옵니다!</p>' +
-                        '<p><strong>개최 기간:</strong> 2024년 7월 15일 ~ 8월 15일</p>' +
-                        '<p><strong>운영 시간:</strong> 매일 11:00 ~ 21:00</p>' +
-                        '<p><strong>특별 메뉴:</strong> 캐릭터 테마 음료 및 케이크</p>' +
-                        '<p><strong>특전:</strong> 한정판 굿즈 및 포토존 운영</p>' +
-                        '<p>팬들을 위한 특별한 이벤트도 준비되어 있으니 놓치지 마세요!</p>';
-                    break;
-                case '아틀라스':
-                    titleElement.textContent = '아틀라스 페스 개최 기념 「아틀라스 브랜드 35주년 콜라보 카페」';
-                    dateElement.textContent = '2024/5/17';
-                    iconElement.textContent = '🎉';
-                    textElement.innerHTML = '<p>아틀라스 브랜드 35주년을 기념하는 특별 콜라보 카페입니다!</p>' +
-                        '<p><strong>개최 기간:</strong> 2024년 5월 20일 ~ 6월 20일</p>' +
-                        '<p><strong>운영 시간:</strong> 매일 10:00 ~ 22:00</p>' +
-                        '<p><strong>특별 메뉴:</strong> 아틀라스 게임 테마 메뉴</p>' +
-                        '<p><strong>특전:</strong> 35주년 기념 굿즈 및 게임 체험</p>' +
-                        '<p>35년간의 아틀라스 게임 역사를 한눈에 볼 수 있는 전시도 함께 진행됩니다.</p>';
-                    break;
-                default:
-                    titleElement.textContent = '공지사항';
-                    dateElement.textContent = '';
-                    iconElement.textContent = '📢';
-                    textElement.innerHTML = '<p>공지사항 상세 내용입니다.</p>';
-            }
-            
-            stopAutoSlide();
-        }
-
-        // 메인으로 돌아가기
-        function goBackToMain() {
-            const mainContent = document.getElementById('mainContent');
-            const sectionContent = document.getElementById('sectionContent');
-            const noticeDetail = document.getElementById('noticeDetail');
-            
-            noticeDetail.classList.add('hidden');
-            sectionContent.classList.add('hidden');
-            mainContent.classList.remove('hidden');
-            
-            currentSection = '메인';
-            updateNavigation();
-            startAutoSlide();
-        }
-
-        // 상품 카드 클릭 이벤트
-        function handleProductClick(productName) {
-            alert(productName + ' 카드에 대한 자세한 정보는 매장에서 문의해 주세요!\n\n📞 전화: 02-1234-5678\n📍 위치: 강남역 3번 출구 도보 5분');
-        }
-
-        // 전화 걸기 기능
+        // 기타 함수들
         function callStore() {
             if (confirm('매장에 전화를 걸겠습니까?\n📞 02-1234-5678')) {
                 window.location.href = 'tel:02-1234-5678';
             }
         }
 
-        // 지도 보기
         function showMap() {
             alert('🗺️ 지도 보기\n\n서울시 강남구 테헤란로 123, 2층\n\n실제 서비스에서는 구글 맵스나 네이버 지도가 열립니다.');
         }
 
-        // 페이지 가시성 변경 감지
-        document.addEventListener('visibilitychange', function() {
-            if (document.hidden) {
-                stopAutoSlide();
-            } else if (currentSection === '메인') {
-                startAutoSlide();
-            }
-        });
-
-        // 키보드 네비게이션
-        document.addEventListener('keydown', function(e) {
-            if (currentSection === '메인') {
-                if (e.key === 'ArrowLeft') {
-                    previousSlide();
-                } else if (e.key === 'ArrowRight') {
-                    nextSlide();
-                }
-            }
-            
-            if (e.key === 'Escape') {
-                closeMobileMenu();
-            }
-        });
-
-        // 터치/스와이프 지원
-        let startX = 0;
-        let startY = 0;
-
-        document.addEventListener('touchstart', function(e) {
-            startX = e.touches[0].clientX;
-            startY = e.touches[0].clientY;
-        });
-
-        document.addEventListener('touchend', function(e) {
-            if (!startX || !startY) return;
-            
-            const endX = e.changedTouches[0].clientX;
-            const endY = e.changedTouches[0].clientY;
-            
-            const diffX = startX - endX;
-            const diffY = startY - endY;
-            
-            if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
-                if (currentSection === '메인') {
-                    if (diffX > 0) {
-                        nextSlide();
-                    } else {
-                        previousSlide();
-                    }
-                }
-            }
-            
-            startX = 0;
-            startY = 0;
-        });
-
         // 초기화
         document.addEventListener('DOMContentLoaded', function() {
+            // 메인 페이지 공지사항 (최신 3개)
+            const mainNoticeList = document.getElementById('mainNoticeList');
+            renderNoticeList(mainNoticeList, noticeData.slice(0, 3));
+
+            // 메인 페이지 상품 (메인 4개)
+            const mainProductGrid = document.getElementById('mainProductGrid');
+            renderProductGrid(mainProductGrid, productData.filter(p => p.isMain));
+
             updateNavigation();
             startAutoSlide();
-            
-            // 페이드인 애니메이션 트리거
-            const sections = document.querySelectorAll('.section');
-            const observerOptions = {
-                threshold: 0.1,
-                rootMargin: '0px 0px -50px 0px'
-            };
-            
-            if ('IntersectionObserver' in window) {
-                const sectionObserver = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('fade-in');
-                        }
-                    });
-                }, observerOptions);
-                
-                sections.forEach(section => sectionObserver.observe(section));
+        });
+
+        // 키보드 및 터치 이벤트
+        document.addEventListener('keydown', function(e) {
+            if (currentPage === 'main') {
+                if (e.key === 'ArrowLeft') previousSlide();
+                else if (e.key === 'ArrowRight') nextSlide();
             }
+            if (e.key === 'Escape') closeMobileMenu();
         });
 
-        // 페이지 로딩 완료
-        window.addEventListener('load', function() {
-            console.log('CARD BASE 웹사이트가 성공적으로 로드되었습니다.');
+        let startX = 0;
+        document.addEventListener('touchstart', e => {
+            startX = e.touches[0].clientX;
         });
 
-        // 에러 핸들링
-        window.addEventListener('error', function(e) {
-            console.error('웹사이트 오류 발생:', e.error);
+        document.addEventListener('touchend', e => {
+            if (!startX) return;
+            const endX = e.changedTouches[0].clientX;
+            const diffX = startX - endX;
+            if (Math.abs(diffX) > 50 && currentPage === 'main') {
+                diffX > 0 ? nextSlide() : previousSlide();
+            }
+            startX = 0;
+        });
+
+        document.addEventListener('visibilitychange', function() {
+            document.hidden ? stopAutoSlide() : (currentPage === 'main' && startAutoSlide());
         });
     </script>
 </body>
